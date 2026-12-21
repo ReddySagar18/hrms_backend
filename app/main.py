@@ -4,7 +4,7 @@ from app.db.database import Base, engine
 from app.routers.auth import router as auth_router
 from app.routers.department import router as department_router
 from app.routers.project import router as project_router
-from app.routers.asset import router as asset_router
+from app.routers.asset import router as asset_router    
 # Register all ORM models
 import app.models
 from app.models.department import Department
