@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
@@ -103,6 +103,8 @@ def get_employee_projects_route(
     db: Session = Depends(get_db),
     current_user=Depends(require_roles("HR","Employee"))
 ):
+    if current_user["role"] != "HR" and current_user["employee_id"] != employee_id:
+        raise HTTPException(status_code=403, detail="You can only view your own projects.")
     return get_employee_projects(
         db,
         employee_id
@@ -112,7 +114,7 @@ def get_employee_projects_route(
 def get_project_employees_route(
     project_id: str,
     db: Session = Depends(get_db),
-    current_user=Depends(require_roles("HR", "Employee"))
+    current_user=Depends(require_role("HR"))
 ):
     return get_project_employees(
         db,
