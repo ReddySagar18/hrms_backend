@@ -37,7 +37,8 @@ def create_new_asset(
 #get all assets 
 @router.get("/", response_model=list[AssetResponse])
 def get_assets(
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(require_role("HR"))
 ):
     return get_all_assets(db)
 
@@ -45,7 +46,8 @@ def get_assets(
 @router.get("/{asset_id}", response_model=AssetResponse)
 def get_asset(
     asset_id: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(require_role("HR"))
 ):
     return get_asset_by_id(db, asset_id)
 
