@@ -10,7 +10,7 @@ from app.services.project_service import (
     update_project,
     archive_project
 )
-from app.dependencies.auth import require_role , require_roles
+from app.dependencies.auth import require_role , require_roles, get_current_user
 from app.services.project_service import (assign_employee_to_project, remove_employee_from_project, get_employee_projects,  get_project_employees)
 
 
@@ -31,7 +31,8 @@ def create_new_project(
 
 @router.get("/", response_model=list[ProjectResponse])
 def get_projects(
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(require_roles("HR", "Employee"))
 ):
     return get_all_projects(db)
 
@@ -39,7 +40,8 @@ def get_projects(
 @router.get("/{project_id}", response_model=ProjectResponse)
 def get_project(
     project_id: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(require_roles("HR", "Employee"))
 ):
     return get_project_by_id(db, project_id)
 
