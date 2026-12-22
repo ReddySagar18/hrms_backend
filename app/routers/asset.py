@@ -157,6 +157,8 @@ def get_employee_assets_route(
     db: Session = Depends(get_db),
     current_user: dict = Depends(require_roles("HR", "Employee"))
 ):
+    if current_user["role"] != "HR" and current_user["employee_id"] != employee_id:
+        raise HTTPException(status_code=403, detail="You can only view your own assets.")
     return get_employee_assets(
         db,
         employee_id
