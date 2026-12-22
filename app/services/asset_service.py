@@ -62,7 +62,7 @@ def update_asset(db: Session, asset_id: str, asset_data: AssetUpdate):
     asset = db.query(Asset).filter(Asset.asset_id == asset_id).first()
 
     if not asset:
-        return None, "Asset not found"
+        return None
 
     update_data = asset_data.model_dump(exclude_unset=True)
 
